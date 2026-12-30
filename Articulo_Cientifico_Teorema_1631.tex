@@ -1,0 +1,166 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcommand{\tablacaption}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Ventana algebraica del régimen superior en $c = 2$: cotas simultáneas $hN < 289 F^2 c^3$ y $F^2 N < 1156 c^4$}\\[6pt]
+{\large Teorema \#1631 del Índice Maestro de MILO (\path{MILO.Superior8178.ventana})}\\[8pt]
+{\normalsize Guillermo Antonio Rojas Avilés}\\
+{\small MILO, Honda, Tolima, Colombia — \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 29 de diciembre de 2026}
+\end{center}
+
+\begin{abstract}
+En el estudio diofántico del cuadrado mágico $3 \times 3$ de nueve cuadrados perfectos estrictamente positivos en el nivel $N_3$ ($\omega(E_{\mathrm{centro}}) = 3$, sector $c = 2$), la Sección~8.178 analiza el régimen superior e interiores bajo la escala efectiva $E \le c h$, el techo global $h^4 N < 289 F^2 E^3$ y la cota cuadrática $(F^2 + 1)^2 \le 4 E$. El Teorema~\#1631 de MILO (\path{ventana}) deduce de manera puramente algebraica y sin fuerza bruta dos cotas simultáneas que separan las variables: $h N < 289 F^2 c^3$ y $F^2 N < 1156 c^4$. A partir de ellas se derivan cuatro motores estructurales certificados en Lean~4.36.0 (núcleo puro, sin dependencias externas de Mathlib): el puente universal a la caja $F < 2c^2$, $h < 4c^7$, $E < (2c^4)^2$ bajo $N \ge 297$ con su instanciación exacta en $c = 1024$; la forma invariante sin parámetro $c$, $F^2 N h^4 < 1156 E^4$, y el corolario interior $F^2 N D^4 < 18\,496 (G')^4$; la positividad estricta forzada de $F, E, c, h$; y testigos óptimos de necesidad de cada hipótesis.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado mágico de cuadrados $3 \times 3$, nivel $N_3$, sector $c = 2$, régimen superior, caja diofántica, concentración interior, Lean~4.
+
+\section{Introducción y alcance del resultado}
+
+El problema abierto del cuadrado mágico $3 \times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, nueve entradas distintas y primitivas con las ocho sumas mágicas iguales) tiene sus referencias estándar en Bremner~\cite{Bremner1999}, Cain~\cite{Cain2019}, Rome--Yamagishi~\cite{RomeYamagishi2024} y Auel--Singer~\cite{AuelSinger2025}. En MILO, los niveles $N_1$ ($\omega(E_{\mathrm{centro}}) = 1$) y $N_2$ ($\omega(E_{\mathrm{centro}}) = 2$) están cerrados. En el nivel $N_3$, dentro del sector $c = 2$, la Sección~8.178 (\path{FORMAL_N3/Superior_8_178.lean}~\cite{MILOFormal1631}) estudia las configuraciones del régimen superior e interiores donde $h = p^a$, $F = p^{2k}$ ($1 \le k < a$), $E = G T^2 = D G'$ denota la escala efectiva de la Sección~8.175 y $N = N_*$ es el parámetro normativo de la misma orientación.
+
+\medskip
+\noindent\textbf{Teorema~\#1631 de MILO (\path{MILO.Superior8178.ventana}).}
+\emph{Para todos $h, F, N, E, c \in \mathbb{N}$ que satisfagan}
+\[
+E \le c h, \qquad h^4 N < 289 F^2 E^3, \qquad (F^2 + 1)^2 \le 4 E,
+\]
+\emph{se cumplen simultáneamente las dos desigualdades de ventana:}
+\[
+h N < 289 F^2 c^3 \qquad \text{y} \qquad F^2 N < 1156 c^4.
+\]
+
+\medskip
+\noindent\textbf{Delimitación honesta del alcance.}
+El Teorema~\#1631 y sus cuatro motores certifican incondicionalmente la reducción de ventana, el puente universal a la caja bajo $N \ge 297$, la desigualdad libre de $c$ y el corolario de concentración interior $18\,496 (G')^4 > F^2 N D^4$ en el sector $c = 2$. No cierran por sí solos el régimen $E > 1024 h$, los interiores sin este enlace de orientación, el cierre global de $N_3$ ni el problema general $9/9$ con $\omega(E_{\mathrm{centro}}) \ge 4$.
+
+\section{Derivación algebraica de la ventana y eliminación exacta de $E$ y $h$}
+
+La fuerza del Teorema~\#1631 reside en que elimina sucesivamente $E$ y $h$ por cancelación exacta en $\mathbb{N}$ sin redondeos ni aproximaciones reales:
+\begin{enumerate}
+\item \textbf{Eliminación de $E$ y cancelación de $h^3$:} elevando al cubo $E \le c h$ y sustituyendo en $h^4 N < 289 F^2 E^3$ se obtiene
+\[
+h^3 (h N) = h^4 N < 289 F^2 (c h)^3 = h^3 (289 F^2 c^3).
+\]
+Por cancelación multiplicativa estricta en $\mathbb{N}$ (\path{Nat.lt_of_mul_lt_mul_left}, que ni siquiera exige demostrar por separado $h > 0$), resulta directamente la primera cota:
+\[
+h N < 289 F^2 c^3.
+\]
+\item \textbf{Positividad automática de $c$:} si $c = 0$, la desigualdad estricta $h N < 0$ sería absurda en $\mathbb{N}$, luego $0 < c$.
+\item \textbf{Eliminación de $h$ y cancelación de $F^2$:} usando $F^2 \le F^2 + 1$, $(F^2 + 1)^2 \le 4 E$ y $E \le c h$, se encadena $F^4 \le (F^2 + 1)^2 \le 4 c h$. Multiplicando ambos miembros por $N$ y acotando $h N < 289 F^2 c^3$ con el factor estrictamente positivo $4 c > 0$:
+\[
+F^2 (F^2 N) = F^4 N \le 4 c (h N) < 4 c (289 F^2 c^3) = F^2 (1156 c^4),
+\]
+donde $4 \cdot 289 = 1156$. Cancelando el factor común $F^2$ se obtiene la segunda cota exacta: $F^2 N < 1156 c^4$.
+\end{enumerate}
+
+\section{Motores estructurales: caja universal, invariante libre de $c$ y concentración interior}
+
+El módulo \path{Teorema1631VentanaVerificado.lean} extiende el Teorema~\#1631 con cuatro motores certificados en Lean~4.36.0:
+
+\begin{itemize}
+\item \textbf{Motor~1 (puente universal a la caja y franja $c = 1024$):} cuando concurre el piso $297 \le N$, como $4 \cdot 297 = 1\,188 > 1\,156$, la segunda cota $F^2 N < 1156 c^4$ fuerza $F < 2 c^2$ (pues $F \ge 2 c^2$ daría $F^2 N \ge 4 c^4 \cdot 297 = 1\,188 c^4 > 1\,156 c^4$). Insertando $F \le 2 c^2$ y $297 \le N$ en la primera cota se obtiene $297 h \le h N < 289 F^2 c^3 \le 1156 c^7 < 297 \cdot 4 c^7$, de donde $h < 4 c^7$ y finalmente $E \le c h < 4 c^8 = (2 c^4)^2$. En la franja $128 h < E \le 1024 h$ ($c = 1024 = 2^{10}$) de la Sección~8.178, esto fija la caja finita exacta $F < 2\,097\,152 = 2^{21}$ y $\sqrt{E} < 2\,199\,023\,255\,552 = 2^{41}$.
+\item \textbf{Motor~2 (forma invariante sin $c$ y corolario interior):} prescindiendo por completo de $E \le c h$, multiplicar $h^4 N < 289 F^2 E^3$ por $4 E$ y usar $F^4 \le 4 E$ produce la desigualdad homogénea sin parámetro $c$:
+\[
+F^2 N h^4 < 1156 E^4.
+\]
+En los tres casos interiores donde $E = D G'$ y la concentración en un solo factor impone $D^2 \le 2 h$, elevar a la cuarta potencia da $D^8 \le 16 h^4$; sustituyendo y cancelando $D^4$ resulta el corolario interior exacto:
+\[
+F^2 N D^4 < 18\,496 (G')^4 \qquad (16 \cdot 1156 = 18\,496).
+\]
+\item \textbf{Motor~3 (positividad forzada y escala arbitraria $N_0 \le N$):} las tres hipótesis de \path{ventana} fuerzan automáticamente $0 < F, E, c, h$, y cualquier piso $N_0 \le N$ (como $\max(297, D)$ en Subcaso~A o $\max(297, L)$ en Subcaso~B) hereda $h N_0 < 289 F^2 c^3$ y $F^2 N_0 < 1156 c^4$.
+\item \textbf{Motor~4 (optimalidad y necesidad estricta de hipótesis):} certifica $4 \cdot 288 = 1152 < 1156 = 4 \cdot 289 < 1188 = 4 \cdot 297$, el testigo de satisfacibilidad $(h, F, N, E, c) = (1, 1, 1, 1, 1)$, y los contraejemplos $(1, 1, 1200, 2, 1)$ (necesidad de $E \le c h$) y $(1, 100, 1, 1, 1)$ (necesidad de $(F^2 + 1)^2 \le 4 E$).
+\end{itemize}
+
+La Tabla~1 resume las escalas exactas inducidas por la caja universal para valores crecientes de $c$ en la jerarquía de la Sección~8.178.
+
+\begin{center}
+\tablacaption{Tabla 1: Techos exactos de la caja universal ($N \ge 297$) inducidos por el Teorema \#1631.}
+{\small
+\begin{tabular}{rrrr}
+\hline
+Parámetro $c$ & Techo $F < 2 c^2$ & Techo $h < 4 c^7$ & Techo $\sqrt{E} < 2 c^4$ \\
+\hline
+$1$ & $2$ & $4$ & $2$ \\
+$16 = 2^4$ & $512$ & $2^{30}$ & $131\,072 = 2^{17}$ \\
+$128 = 2^7$ & $32\,768 = 2^{15}$ & $2^{51}$ & $536\,870\,912 = 2^{29}$ \\
+$1024 = 2^{10}$ & $2\,097\,152 = 2^{21}$ & $2^{72}$ & $2\,199\,023\,255\,552 = 2^{41}$ \\
+\hline
+\end{tabular}
+}
+\end{center}
+
+\section{Aplicación a los subcasos A, B, C y a la franja $128 h < E \le 1024 h$}
+
+El papel operativo del Teorema~\#1631 dentro de la arquitectura de $N_3$ es convertir una relación asintótica no acotada ($h^4 N < 289 F^2 E^3$) en un sistema finito de cotas explícitas tan pronto como se fija una razón $c$ tal que $E \le c h$. Esta separación de variables impacta simultáneamente tres frentes de la Sección~8.178:
+
+\begin{enumerate}
+\item \textbf{Pisos normativos en los tres subcasos interiores:} mediante el Motor~3, cualquier piso inferior $N_0 \le N$ se transfiere directamente a $h N_0 < 289 F^2 c^3$ y $F^2 N_0 < 1156 c^4$. En particular, cuando $D \mid N$ en el Subcaso~A se aplica $N_0 = \max(297, D)$; en el Subcaso~B con bloque divisor $L \mid N$ se aplica $N_0 = \max(297, L)$; y en el Subcaso~C se conserva de forma conservadora $N_0 = 297$ sin invocar divisibilidad adicional.
+\item \textbf{Concentración interior en $E = D G'$:} cuando la factorización $E = D G'$ concentra el divisor $D$ en un solo factor de modo que $D^2 \le 2 h$, el Motor~2 elimina tanto $c$ como $h$ en un solo paso algebraico, produciendo $F^2 N D^4 < 18\,496 (G')^4$. Esto fija un piso efectivo sobre $G'$ que impide colapsar $G'$ sin disparar $D$ por encima de $\sqrt{2 h}$.
+\item \textbf{Cobertura de la franja $128 h < E \le 1024 h$:} combinando el Teorema~\#1631 con el Motor~1 en $c = 1024$, todo candidato con $N \ge 297$ queda confinado a $F < 2\,097\,152$, $297 h < 289 F^2 \cdot 1024^3$ y $\sqrt{E} < 2\,199\,023\,255\,552$. En el estudio externo de la Sección~8.178, dicha caja finita redujo los candidatos a cuatro proyecciones válidas y ocho enteros $M = (Ru \pm 2Iv)^2 + (Rv)^2$, cada uno de los cuales queda certificado como no cuadrado en Lean~4.36.0 mediante el lema \path{entre} ($k^2 < M < (k+1)^2$). En consecuencia, toda solución restante bajo las hipótesis de orientación de las Secciones~8.175 y~8.178 debe satisfacer estrictamente $E > 1024 h$ y, por tanto, $G' > 1024 h / D$.
+\end{enumerate}
+
+\section{Verificación formal en Lean 4.36.0}
+
+El paquete compila en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}) directamente sobre el núcleo de Lean~4.36.0 (sin importar Mathlib), con \path{EXIT_CODE_1 = 0} y \path{EXIT_CODE_2 = 0}, \path{0 sorry}, \path{0 sorryAx}, sin \path{native_decide} y únicamente axiomas estándar (o cero axiomas en el Motor~4).
+
+\begin{center}
+\tablacaption{Tabla 2: Correspondencia formal en Lean 4.36.0 y axiomas certificados.}
+{\small
+\begin{tabular}{p{5.5cm}p{5.7cm}p{3.3cm}}
+\hline
+Declaración Lean~4 & Contenido matemático & Axiomas (\path{#print axioms}) \\
+\hline
+\path{MILO.Superior8178.ventana} & Teorema~\#1631: $hN < 289 F^2 c^3 \land F^2 N < 1156 c^4$. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{motor1_puente_caja_universal_y_franja_1024_1631} & Motor~1: caja universal ($N \ge 297$) e instancia $c = 1024$. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{motor2_forma_sin_c_y_corolario_interior_1631} & Motor~2: $F^2 N h^4 < 1156 E^4$ y $F^2 N D^4 < 18\,496 (G')^4$. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{motor3_positividad_forzada_y_escala_N0_1631} & Motor~3: positividad $0 < F, E, c, h$ y escala $N_0 \le N$. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{motor4_necesidad_hipotesis_y_testigos_optimos_1631} & Motor~4: umbral $297$, satisfacibilidad y necesidad de \path{hc}, \path{hq}. & Ninguno (\path{[]}) \\
+\path{teorema_maestro_1631} & Conjunción certificada del Teorema~\#1631 y sus motores. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\end{tabular}
+}
+\end{center}
+
+Todos los techos, factores ($4 \cdot 289 = 1156$, $16 \cdot 1156 = 18\,496$) y testigos fueron confirmados independientemente en Python/SymPy exacto (\path{SYMPY_ALL_OK}).
+
+\begin{thebibliography}{9}
+\bibitem{Bremner1999}
+A.~Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+
+\bibitem{Cain2019}
+J.~Cain, \emph{A survey of the magic square of squares problem}, prepublicación técnica, 2019.
+
+\bibitem{RomeYamagishi2024}
+N.~Rome y S.~Yamagishi, \emph{On the $3\times 3$ magic square of squares}, prepublicación arXiv, 2024.
+
+\bibitem{AuelSinger2025}
+A.~Auel y M.~Singer, \emph{Geometry of magic squares of squares}, prepublicación arXiv, 2025.
+
+\bibitem{MILOFormal1631}
+G.~A.~Rojas Avilés (MILO), \path{FORMAL_N3/Superior_8_178.lean}, Sección~8.178, líneas~4--22, 2026.
+
+\bibitem{MILODemo1631}
+G.~A.~Rojas Avilés (MILO), \emph{Demostración completa del Teorema \#1631 de MILO}, documento adjunto \path{Demostracion_Completa_Teorema_1631.pdf}, Honda, Tolima, 2026.
+\end{thebibliography}
+
+\end{document}

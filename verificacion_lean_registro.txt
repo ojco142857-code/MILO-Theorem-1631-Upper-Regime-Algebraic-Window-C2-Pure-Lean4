@@ -1,0 +1,19 @@
+LEAN_VERSION: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+EXIT_CODE_1: 0
+EXIT_CODE_2: 0
+LEAN_ACTIVOS: 0
+0
+--- SALIDA Teorema1631Ventana.lean ---
+'MILO.Superior8178.ventana' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- SALIDA Teorema1631VentanaVerificado.lean ---
+'MILO.Teorema1631Verificado.motor1_puente_caja_universal_y_franja_1024_1631' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Teorema1631Verificado.motor2_forma_sin_c_y_corolario_interior_1631' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Teorema1631Verificado.motor3_positividad_forzada_y_escala_N0_1631' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Teorema1631Verificado.motor4_necesidad_hipotesis_y_testigos_optimos_1631' does not depend on any axioms
+'MILO.Teorema1631Verificado.teorema_maestro_1631' depends on axioms: [propext, Classical.choice, Quot.sound]

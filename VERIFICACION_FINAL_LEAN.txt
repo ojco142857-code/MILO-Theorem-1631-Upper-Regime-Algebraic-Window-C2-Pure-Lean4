@@ -1,0 +1,39 @@
+TEOREMA #1631 DE MILO — VERIFICACIÓN FINAL EN LEAN 4.36.0
+=========================================================
+
+Fecha (Honda, Tolima): 2026-12-29
+Autor: Guillermo Antonio Rojas Avilés (MILO — https://cuadradosmagicos3x3.com/)
+Carpeta: 145_Teorema_1631_Ventana_Regimen_Superior_C2
+Identificador formal: MILO.Superior8178.ventana
+Fuente original: FORMAL_N3/Superior_8_178.lean (Sección 8.178, L4–L22)
+
+1. COMPILACIÓN LEAN 4.36.0 (EN SERIE: LEAN_NUM_THREADS=1, -j 1)
+---------------------------------------------------------------
+- Archivo 1: Teorema1631Ventana.lean -> EXIT_CODE_1 = 0
+- Archivo 2: Teorema1631VentanaVerificado.lean -> EXIT_CODE_2 = 0
+- Procesos Lean activos tras finalizar: LEAN_ACTIVOS = 0
+- Errores: 0 | Advertencias: 0 | sorry: 0 | sorryAx: 0 | native_decide: 0
+
+2. DECLARACIONES CERTIFICADAS Y AXIOMAS (#print axioms)
+-------------------------------------------------------
+- MILO.Superior8178.ventana
+  Axiomas: [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1631Verificado.motor1_puente_caja_universal_y_franja_1024_1631
+  Axiomas: [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1631Verificado.motor2_forma_sin_c_y_corolario_interior_1631
+  Axiomas: [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1631Verificado.motor3_positividad_forzada_y_escala_N0_1631
+  Axiomas: [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1631Verificado.motor4_necesidad_hipotesis_y_testigos_optimos_1631
+  Axiomas: ninguno (0 axiomas)
+- MILO.Teorema1631Verificado.teorema_maestro_1631
+  Axiomas: [propext, Classical.choice, Quot.sound]
+
+3. VERIFICACIÓN INDEPENDIENTE EN PYTHON/SYMPY Y COMPILACIÓN PDF (MIKTEX)
+------------------------------------------------------------------------
+- Python/SymPy exacto (constantes 1156, 18496, umbral 297, franja c = 1024 y testigos): SYMPY_ALL_OK
+- MiKTeX vía PRUEBAS/compilar_pdfs_teorema.py: ALL_OK=True (Artículo: 4 págs., Demostración Completa: 5 págs., undef=0, overfull=0, pagebreaks=0, floats=0, md_bold=0)
+
+4. DELIMITACIÓN HONESTA DEL ALCANCE
+-----------------------------------
+Certifica incondicionalmente las cotas de ventana (h*N < 289*F^2*c^3 y F^2*N < 1156*c^4), la caja universal bajo N >= 297, la forma libre de c (F^2*N*h^4 < 1156*E^4) y el corolario interior (F^2*N*D^4 < 18496*G'^4) en el sector c = 2. No cierra por sí solo el régimen E > 1024*h, los interiores sin este enlace, el cierre global de N3 ni el problema 9/9 con omega(E_centro) >= 4.
